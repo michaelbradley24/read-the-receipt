@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Find the fee checklist: Read the Receipt</title>
+<meta name="description" content="The price you saw is not the price you pay. Use this free checklist to review subscriptions, bills, travel charges, delivery fees, ticket fees, rent, and utilities." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F7F2E7;
+    --ink:#1A1A18;
+    --teal:#0E4F4A;
+    --red:#C1272D;
+    --highlighter:#F2C230;
+    --gray:#6B6B66;
+    --line:rgba(107,107,102,.45);
+    --font-head:"Zilla Slab", Georgia, "Times New Roman", serif;
+    --font-body:"Source Sans 3", Arial, Helvetica, sans-serif;
+    --font-mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--teal);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding:28px 14px calc(40px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .wrap{position:relative; max-width:800px; margin:0 auto}
+
+  /* ---------- receipt ---------- */
+  .edge{height:14px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14' viewBox='0 0 18 14'%3E%3Cpath d='M0 14 L9 0 L18 14 Z' fill='%23F7F2E7'/%3E%3C/svg%3E");
+    background-repeat:repeat-x; background-size:18px 14px;
+  }
+  .edge.bottom{transform:rotate(180deg)}
+  .receipt{
+    background:var(--paper);
+    padding:38px clamp(22px,6vw,56px) 44px;
+    box-shadow:0 12px 32px rgba(26,26,24,.24);
+  }
+  .dash{border:0; border-top:1.5px dashed var(--line); margin:30px 0}
+  .dash.tight{margin:16px 0}
+
+  /* ---------- header ---------- */
+  .brandline{display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:15px; color:var(--gray)}
+  .brandline b{font-family:var(--font-head); font-size:18px; font-weight:700; color:var(--teal)}
+  .stamp{
+    display:inline-block; border:2px solid var(--red); color:var(--red);
+    font-family:var(--font-mono); font-weight:600; font-size:13px; padding:3px 9px;
+    border-radius:2px; transform:rotate(-2deg); white-space:nowrap;
+  }
+  h1{
+    font-family:var(--font-head); font-weight:700;
+    font-size:clamp(46px,9vw,76px); line-height:.98;
+    margin:34px 0 12px; text-align:left;
+  }
+  h1 .fee{color:var(--red)}
+  .tagline{
+    font-family:var(--font-head); font-size:clamp(21px,4.4vw,27px); font-weight:500;
+    line-height:1.35; margin:0; max-width:30ch; text-align:left;
+  }
+  .circled{position:relative; white-space:nowrap; font-weight:700}
+  .circled::after{
+    content:""; position:absolute; inset:-3px -9px -4px -8px;
+    border:2.5px solid var(--red); border-radius:50% 46% 54% 48%/58% 52% 48% 44%;
+    transform:rotate(-2deg); pointer-events:none;
+  }
+  .meta{font-family:var(--font-mono); font-size:13.5px; line-height:1.55; margin-top:30px}
+  .meta .row{display:flex; justify-content:space-between; gap:24px; padding:7px 0; border-bottom:1px dotted var(--line)}
+  .meta .row span:first-child{color:var(--gray); flex:none}
+  .meta .row span:last-child{font-weight:500; text-align:right}
+  .intro{font-size:17px; line-height:1.72; margin:0; max-width:64ch}
+  .hl{box-shadow:inset 0 -.42em 0 rgba(242,194,48,.58); padding:0 2px}
+  .intro .hl{font-weight:600}
+  .pen{font-family:var(--font-head); font-style:italic; color:var(--red); font-size:20px; font-weight:600; line-height:1.35}
+
+  /* ---------- progress ---------- */
+  .progress-box{margin-top:28px; border:1.5px solid var(--ink); padding:16px 18px; background:transparent}
+  .progress-top{display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-size:15px; font-weight:700}
+  .progress-top b{font-family:var(--font-mono); font-size:18px; font-weight:600}
+  .bar{height:12px; border:1.5px solid var(--ink); margin-top:10px; background:var(--paper); overflow:hidden}
+  .bar i{display:block; height:100%; width:0%; background:var(--red); transition:width .35s ease}
+  .progress-note{font-size:14.5px; color:var(--gray); margin:9px 0 0; line-height:1.6}
+
+  /* ---------- sections ---------- */
+  .step{margin-top:48px}
+  .step-head{display:block}
+  .step-num{
+    display:inline-block; font-family:var(--font-mono); font-size:13px; font-weight:600;
+    color:var(--paper); background:var(--teal); padding:4px 9px; margin-bottom:12px;
+  }
+  h2{
+    font-family:var(--font-head); font-weight:700; color:var(--ink);
+    font-size:clamp(32px,6vw,44px); line-height:1.08; margin:0; text-align:left;
+  }
+  .step-sub{font-size:16.5px; line-height:1.72; color:var(--ink); margin:14px 0 0; max-width:66ch}
+  .step-sub b{font-weight:700}
+
+  /* ---------- calculator ---------- */
+  .guess-row{display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:24px}
+  .guess-row label{font-size:16px; font-weight:700; line-height:1.5; flex:1 1 220px}
+  .money{position:relative; flex:none}
+  .money::before{
+    content:"$"; position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    font-family:var(--font-mono); font-weight:600; color:var(--gray);
+  }
+  input[type="number"], input[type="text"]{
+    font-family:var(--font-body); font-size:16px; line-height:1.4; color:var(--ink);
+    background:var(--paper); border:1.5px solid var(--ink); border-radius:2px;
+    padding:11px 12px; min-height:48px; width:100%;
+  }
+  input[type="number"]{font-family:var(--font-mono); padding-left:28px}
+  input:focus{outline:3px solid var(--highlighter); outline-offset:1px}
+  .guess-row .money{width:176px}
+  .guess-row input{font-size:20px; font-weight:600}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .chips span{font-size:14.5px; color:var(--gray); align-self:center; margin-right:2px}
+  .chip{
+    font-family:var(--font-body); font-size:14.5px; font-weight:600; cursor:pointer;
+    background:transparent; color:var(--ink); border:1.5px dashed var(--gray);
+    padding:8px 12px; min-height:40px; border-radius:2px;
+  }
+  .chip:hover{border-color:var(--red); color:var(--red)}
+  .rows{margin-top:16px; display:grid; gap:10px}
+  .sub-row{display:grid; grid-template-columns:1fr 132px 44px; gap:8px; align-items:stretch}
+  .sub-row .money input{height:100%}
+  .remove{
+    font-family:var(--font-body); font-size:20px; cursor:pointer; min-height:48px;
+    background:transparent; border:1.5px solid var(--line); color:var(--gray); border-radius:2px;
+  }
+  .remove:hover{border-color:var(--red); color:var(--red)}
+  .add-btn{
+    margin-top:12px; width:100%; font-family:var(--font-body); font-size:15.5px; font-weight:700;
+    cursor:pointer; min-height:50px; border-radius:2px;
+    background:transparent; color:var(--ink); border:1.5px dashed var(--ink);
+  }
+  .add-btn:hover{border-color:var(--red); color:var(--red)}
+  .totals{margin-top:28px; font-size:16px}
+  .totals .trow{display:flex; justify-content:space-between; gap:20px; padding:8px 0; border-bottom:1px dotted var(--line)}
+  .totals .trow span:last-child{font-family:var(--font-mono); font-weight:600; white-space:nowrap}
+  .totals .gap{border-bottom:0; border-top:3px double var(--ink); margin-top:8px; padding-top:16px; align-items:center}
+  .totals .gap .glabel{font-weight:700; font-size:15.5px; line-height:1.5}
+  .gap-amount{
+    position:relative; font-family:var(--font-mono); font-weight:600;
+    font-size:clamp(34px,7vw,44px); color:var(--red); line-height:1; padding:8px 16px;
+  }
+  .gap-amount::after{
+    content:""; position:absolute; inset:0;
+    border:3px solid var(--red); border-radius:50% 46% 54% 48%/60% 54% 46% 42%;
+    transform:rotate(-1.6deg); pointer-events:none;
+  }
+  .verdict{margin:18px 0 0; font-size:16.5px; line-height:1.72; max-width:66ch}
+  .verdict .pen{display:block; margin-top:6px}
+  .fineprint{font-size:14.5px; color:var(--gray); line-height:1.68; margin-top:14px; max-width:66ch}
+
+  /* ---------- checklist groups ---------- */
+  .group{margin-top:40px}
+  .group-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-bottom:2px solid var(--ink); padding-bottom:9px}
+  .group-head h3{font-family:var(--font-head); font-weight:700; font-size:clamp(24px,5vw,30px); margin:0; line-height:1.12}
+  .group-head h3 .gnum{font-family:var(--font-mono); font-size:15px; font-weight:600; color:var(--red); margin-right:10px}
+  .group-count{font-family:var(--font-mono); font-size:13px; font-weight:600; white-space:nowrap; color:var(--gray)}
+  .group-count.done{color:var(--red)}
+  .group-sub{font-family:var(--font-head); font-style:italic; font-size:16.5px; color:var(--gray); line-height:1.55; margin:11px 0 4px}
+  ul.items{list-style:none; margin:8px 0 0; padding:0}
+  ul.items li{border-bottom:1px dotted var(--line)}
+  ul.items label{
+    display:flex; gap:14px; align-items:flex-start; cursor:pointer;
+    padding:16px 2px; min-height:54px;
+  }
+  ul.items input[type="checkbox"]{
+    appearance:none; -webkit-appearance:none; flex:none;
+    width:24px; height:24px; margin:2px 0 0; cursor:pointer;
+    border:2px solid var(--ink); background:var(--paper); position:relative; border-radius:1px;
+  }
+  ul.items input[type="checkbox"]:checked{border-color:var(--red)}
+  ul.items input[type="checkbox"]:checked::after{
+    content:"✓"; position:absolute; inset:-7px 0 0 1px;
+    font-family:var(--font-head); font-size:28px; font-weight:700; color:var(--red);
+    transform:rotate(-4deg); line-height:1;
+  }
+  ul.items input[type="checkbox"]:focus-visible{outline:3px solid var(--highlighter); outline-offset:2px}
+  .item-text{font-size:16px; line-height:1.55}
+  .item-text b{display:block; font-size:16.5px; font-weight:700}
+  .item-text span{color:var(--gray); font-size:15px; line-height:1.65; display:block; margin-top:3px}
+  li.checked .item-text b{text-decoration:line-through; text-decoration-color:var(--red); text-decoration-thickness:2px}
+  li.checked .item-text span{opacity:.72}
+
+
+  /* ---------- AI prompts ---------- */
+  .privacy-warning{
+    margin-top:24px; border:2px solid var(--red); padding:16px 18px;
+    font-size:16px; line-height:1.68;
+  }
+  .privacy-warning b{display:block; font-size:16.5px; margin-bottom:4px}
+  .prompt-list{display:grid; gap:34px; margin-top:34px}
+  .prompt-head{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px 18px}
+  .prompt-head h3{font-family:var(--font-head); font-size:24px; font-weight:700; line-height:1.15; margin:0}
+  .prompt-use{color:var(--gray); font-size:15.5px; line-height:1.6; margin:6px 0 0; max-width:52ch}
+  .copy-prompt{min-height:44px; padding:9px 16px; flex:none}
+  .prompt-text{
+    margin:14px 0 0; border:1.5px solid var(--ink); background:rgba(107,107,102,.08);
+    padding:18px; white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .prompt-text code{font-family:var(--font-mono); font-size:13.5px; line-height:1.68; color:var(--ink)}
+
+  /* ---------- finish ---------- */
+  .finish{margin-top:48px; text-align:left; position:relative}
+  .barcode{
+    height:52px; margin:34px 0 0; width:min(280px,100%);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='52' viewBox='0 0 56 52'%3E%3Cg fill='%231A1A18'%3E%3Crect x='0' width='3' height='52'/%3E%3Crect x='6' width='1' height='52'/%3E%3Crect x='10' width='5' height='52'/%3E%3Crect x='18' width='1' height='52'/%3E%3Crect x='22' width='2' height='52'/%3E%3Crect x='28' width='6' height='52'/%3E%3Crect x='38' width='1' height='52'/%3E%3Crect x='42' width='3' height='52'/%3E%3Crect x='49' width='1' height='52'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat-x; background-size:56px 52px;
+  }
+  .barcode-num{font-family:var(--font-mono); font-size:12.5px; letter-spacing:.16em; margin-top:8px; color:var(--gray)}
+  .thanks{font-size:16.5px; line-height:1.72; margin:16px 0 0; max-width:62ch}
+  .big-stamp{
+    display:none; margin:28px 0 0; width:fit-content;
+    border:3px solid var(--red); color:var(--red); border-radius:3px;
+    font-family:var(--font-head); font-weight:700;
+    font-size:clamp(23px,5.4vw,30px); line-height:1.1; padding:9px 18px; transform:rotate(-2deg);
+  }
+  .big-stamp.show{display:block; animation:thunk .3s ease}
+  @keyframes thunk{0%{transform:rotate(-2deg) scale(1.35); opacity:0}100%{transform:rotate(-2deg) scale(1); opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    .big-stamp.show{animation:none}
+    .bar i{transition:none}
+    html{scroll-behavior:auto}
+  }
+  .actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-start; margin-top:28px}
+  .btn{
+    font-family:var(--font-body); font-size:15.5px; font-weight:700;
+    cursor:pointer; min-height:50px; padding:12px 20px; text-decoration:none; border-radius:2px;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  }
+  .btn-solid{background:var(--red); color:var(--paper); border:2px solid var(--red)}
+  .btn-solid:hover{background:var(--ink); border-color:var(--ink)}
+  .btn-ghost{background:transparent; color:var(--ink); border:2px solid var(--ink)}
+  .btn-ghost:hover{border-color:var(--red); color:var(--red)}
+  .saved-note{font-size:14.5px; color:var(--gray); margin-top:14px; min-height:22px}
+
+  /* ---------- social footer (on the teal) ---------- */
+  .follow{text-align:left; color:var(--paper); padding:38px 4px 6px}
+  .follow .pen{color:var(--highlighter); font-size:23px; display:inline-block}
+  .follow p{font-size:16px; line-height:1.72; margin:12px 0 0; max-width:58ch; color:var(--paper)}
+  .follow .actions{margin-top:22px}
+  .btn-paper{background:var(--paper); color:var(--teal); border:2px solid var(--paper)}
+  .btn-paper:hover{background:var(--highlighter); border-color:var(--highlighter); color:var(--ink)}
+  .btn-outline-paper{background:transparent; color:var(--paper); border:2px solid rgba(247,242,231,.72)}
+  .btn-outline-paper:hover{border-color:var(--highlighter); color:var(--highlighter)}
+  .foot-note{font-family:var(--font-head); font-style:italic; font-size:16px; color:rgba(247,242,231,.78); margin-top:28px}
+
+  @media (max-width:480px){
+    body{padding-left:10px; padding-right:10px}
+    .receipt{padding:30px 20px 38px}
+    .brandline{align-items:flex-start; font-size:14px}
+    .sub-row{grid-template-columns:1fr 108px 44px}
+    .guess-row .money{width:100%}
+    .actions .btn{flex:1 1 100%}
+    .meta .row{gap:16px}
+  }
+
+  @media print{
+    body{background:var(--paper); padding:0}
+    .follow,.actions,.chips,.add-btn,.remove,.saved-note,.copy-prompt{display:none !important}
+    .receipt{box-shadow:none; padding:10px 6px}
+    .edge{display:none}
+    input{border-color:var(--gray)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="edge" aria-hidden="true"></div>
+  <main class="receipt">
+    <div class="brandline">
+      <span><b>Read the Receipt</b> · @readthereceiptdaily</span>
+      <span class="stamp">Free</span>
+    </div>
+
+    <h1>Find the <span class="fee">fee</span></h1>
+    <p class="tagline">The price you saw is <span class="circled">not</span> the price you pay.</p>
+
+    <div class="meta" aria-hidden="true">
+      <div class="row"><span>Date</span><span id="today">Today</span></div>
+      <div class="row"><span>What this is</span><span>A list of charges to check</span></div>
+      <div class="row"><span>You need</span><span>Your last two bank or card statements</span></div>
+      <div class="row"><span>Time</span><span>About 20 minutes</span></div>
+    </div>
+
+    <hr class="dash" />
+    <p class="intro">Most bills show the total before they show the parts. This page helps you check the parts. Start with subscriptions. Then review phone and internet bills, travel, food delivery, tickets, rent, and utilities. <span class="hl">Check a box only after you find the charge or confirm it is not there.</span></p>
+    <p class="pen" style="margin-top:16px">Guess first. Then go look.</p>
+
+    <div class="progress-box" aria-live="polite">
+      <div class="progress-top"><span>Items checked</span><b><span id="doneCount">0</span> / <span id="totalCount">0</span></b></div>
+      <div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
+      <p class="progress-note" id="progressNote">Check a box after you look at the charge.</p>
+    </div>
+
+    <!-- STEP 1 : CALCULATOR -->
+    <section class="step" aria-labelledby="calcTitle">
+      <div class="step-head">
+        <span class="step-num">Step 1</span>
+        <h2 id="calcTitle">What do subscriptions<br/><span class="hl">cost you?</span></h2>
+      </div>
+      <p class="step-sub">Before you open your banking app, enter what you think you pay each month. Then search your statement for recurring charges and list each one. Include streaming, music, apps, software, cloud storage, gym memberships, and free trials that started charging you.</p>
+      <p class="fineprint">For comparison, CNET and YouGov surveyed 2,522 U.S. adults in spring 2026. Average subscription spending was $111 a month. The survey put unused subscriptions at $21 a month, or $252 a year.</p>
+
+      <div class="guess-row">
+        <label for="guess">Your guess each month:</label>
+        <div class="money"><input type="number" id="guess" inputmode="decimal" min="0" step="0.01" placeholder="86" /></div>
+      </div>
+
+      <div class="chips" aria-label="Add a common subscription">
+        <span>Add a common one</span>
+        <button type="button" class="chip" data-add="Streaming">+ Streaming</button>
+        <button type="button" class="chip" data-add="Music">+ Music</button>
+        <button type="button" class="chip" data-add="Gym">+ Gym</button>
+        <button type="button" class="chip" data-add="Cloud storage">+ Cloud</button>
+        <button type="button" class="chip" data-add="Apps">+ Apps</button>
+        <button type="button" class="chip" data-add="News / magazines">+ News</button>
+        <button type="button" class="chip" data-add="Gaming">+ Gaming</button>
+        <button type="button" class="chip" data-add="Software">+ Software</button>
+      </div>
+
+      <div class="rows" id="rows"></div>
+      <button type="button" class="add-btn" id="addRow">+ Add another charge</button>
+      <p class="fineprint">For an annual plan, divide the price by 12. Also check the subscriptions page in your Apple or Google account. Some app charges do not show the app name on a bank statement.</p>
+
+      <div class="totals" aria-live="polite">
+        <div class="trow"><span>Your guess</span><span id="tGuess">$0.00 / mo</span></div>
+        <div class="trow"><span>What you listed</span><span id="tActual">$0.00 / mo</span></div>
+        <div class="trow"><span>Listed total per year</span><span id="tYear">$0.00 / yr</span></div>
+        <div class="trow gap">
+          <span class="glabel">Difference<br/>listed minus guess</span>
+          <span class="gap-amount" id="tGap">$0</span>
+        </div>
+      </div>
+      <p class="verdict" id="verdict">Enter your guess. Then list the charges from your statement.<span class="pen" id="verdictPen"></span></p>
+    </section>
+
+    <hr class="dash" />
+
+    <!-- STEP 2 : CHECKLIST -->
+    <section class="step" aria-labelledby="listTitle" style="margin-top:0">
+      <div class="step-head">
+        <span class="step-num">Step 2</span>
+        <h2 id="listTitle">Check the rest<br/><span class="hl">of the bill.</span></h2>
+      </div>
+      <p class="step-sub">Use your last two bank or card statements. For travel, tickets, and delivery, use a recent booking or order if you have one. Check a box after you look. <b>Write down anything you cannot explain.</b></p>
+      <div id="groups"></div>
+    </section>
+
+    <hr class="dash" />
+
+    <!-- STEP 3 : AI PROMPTS -->
+    <section class="step" aria-labelledby="aiTitle" style="margin-top:0">
+      <div class="step-head">
+        <span class="step-num">Step 3</span>
+        <h2 id="aiTitle">Use AI to read<br/><span class="hl">the receipt</span></h2>
+      </div>
+      <p class="step-sub">Copy a prompt into an AI assistant. Paste your redacted bill text or charge list where the prompt says <b>[paste here]</b>. Read the answer against the original bill before you act.</p>
+
+      <div class="privacy-warning">
+        <b>Before you paste anything</b>
+        Remove account numbers, full card numbers, passwords, and Social Security numbers. Remove your full name and address if the prompt does not need them. AI can sort charges and draft a script. You still need to verify the numbers and decide what to cancel or dispute.
+      </div>
+
+      <div class="prompt-list">
+        <article>
+          <div class="prompt-head">
+            <div>
+              <h3>1. Subscription audit</h3>
+              <p class="prompt-use">Use this after Step 1 if your statement has charges you do not recognize.</p>
+            </div>
+            <button type="button" class="btn btn-ghost copy-prompt" data-copy-target="prompt-subscriptions" aria-label="Copy subscription audit prompt" aria-live="polite">Copy prompt</button>
+          </div>
+          <pre class="prompt-text" id="prompt-subscriptions"><code>Here is a list of recurring charges from my bank statement. I removed account and card numbers.
+
+[paste the list here]
+
+Make a table with the charge name, amount, how often it bills, monthly cost, and yearly cost. Mark charges that look like duplicates, free trials that converted, or services with similar names. Add the monthly total. End with three charges I should review first and why. Do not tell me to cancel anything. I will decide.</code></pre>
+        </article>
+
+        <article>
+          <div class="prompt-head">
+            <div>
+              <h3>2. Bill decoder</h3>
+              <p class="prompt-use">Use this when the bill total does not match the price you were quoted.</p>
+            </div>
+            <button type="button" class="btn btn-ghost copy-prompt" data-copy-target="prompt-bill" aria-label="Copy bill decoder prompt" aria-live="polite">Copy prompt</button>
+          </div>
+          <pre class="prompt-text" id="prompt-bill"><code>Here is the text from my [phone/internet/utility] bill. I removed account and card numbers.
+
+[paste the bill text here]
+
+List every charge in a table. For each charge, give the amount and explain in plain English what it pays for. Separate taxes from company fees. Mark any charge that changed from the advertised price, any discount with an end date, and any line you cannot explain from the text. Quote the exact line from the bill for anything you mark.</code></pre>
+        </article>
+
+        <article>
+          <div class="prompt-head">
+            <div>
+              <h3>3. Negotiation script</h3>
+              <p class="prompt-use">Use this before you call. Fill in the brackets first.</p>
+            </div>
+            <button type="button" class="btn btn-ghost copy-prompt" data-copy-target="prompt-negotiation" aria-label="Copy negotiation script prompt" aria-live="polite">Copy prompt</button>
+          </div>
+          <pre class="prompt-text" id="prompt-negotiation"><code>Help me prepare to call [company] about my [phone/internet/insurance] bill. I pay [$ amount] a month. The charge I want to question is [fee or price increase]. My goal is [remove the fee / lower the monthly price / keep the current price].
+
+Write a short call script. Include an opening sentence, three questions to ask, what to say if the representative says no, and a closing sentence that confirms the new price, start date, and confirmation number. Keep it polite and direct. Do not invent offers, competitor prices, or company policies.</code></pre>
+        </article>
+
+        <article>
+          <div class="prompt-head">
+            <div>
+              <h3>4. Contract fine print</h3>
+              <p class="prompt-use">Use this before you sign, renew, or cancel a contract.</p>
+            </div>
+            <button type="button" class="btn btn-ghost copy-prompt" data-copy-target="prompt-contract" aria-label="Copy contract terms prompt" aria-live="polite">Copy prompt</button>
+          </div>
+          <pre class="prompt-text" id="prompt-contract"><code>Here is the text from a [membership/service/rental] contract. I removed account numbers, card numbers, passwords, and my Social Security number.
+
+[paste the contract text here]
+
+Find the total cost, contract length, renewal date, price changes, cancellation steps, cancellation fees, and any charge that continues after cancellation. Quote the exact sentence for each answer. If the text does not answer a question, write "Not stated." End with five questions I should ask before I sign or renew.</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <hr class="dash" />
+
+    <section class="finish" aria-labelledby="finishTitle">
+      <h2 id="finishTitle" style="font-size:clamp(26px,6vw,36px)">What to do with <span class="hl">what you found</span></h2>
+      <p class="thanks">Cancel one subscription you do not use tonight. For a charge you do not recognize, call the company and ask for the service name, start date, and cancellation terms. For a fee you cannot avoid, write down the full price before you buy again.</p>
+      <div class="big-stamp" id="bigStamp">All items checked ✓</div>
+      <div class="actions">
+        <button type="button" class="btn btn-solid" id="saveBtn">Save a copy</button>
+        <button type="button" class="btn btn-ghost" id="copyBtn">Copy the list</button>
+      </div>
+      <p class="saved-note" id="savedNote" aria-live="polite"></p>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="barcode-num" aria-hidden="true">find-the-fee</div>
+      <p class="fineprint" style="margin-top:18px">*** End of checklist ***<br/>Your entries stay on this page. Save a copy if you want to keep them.</p>
+    </section>
+  </main>
+  <div class="edge bottom" aria-hidden="true"></div>
+
+  <footer class="follow">
+    <span class="pen">One bill or fee explained each weekday</span>
+    <p>Follow <b>Read the Receipt</b> on Instagram or Facebook. Each post looks at one charge, shows where it appears, and gives you one thing to check.</p>
+    <div class="actions">
+      <a class="btn btn-paper" href="https://www.instagram.com/readthereceiptdaily" target="_blank" rel="noopener">Instagram · @readthereceiptdaily</a>
+      <a class="btn btn-outline-paper" href="https://www.facebook.com/readthereceiptdaily" target="_blank" rel="noopener">Facebook · Read the Receipt</a>
+    </div>
+    <p class="foot-note">The price you saw is not the price you pay</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(n){
+    return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
+  };
+
+  $("today").textContent = new Date().toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric", year:"numeric"});
+
+  /* ---------------- checklist data ---------------- */
+  var GROUPS = [
+    { title:"Subscriptions", sub:"Start with your bank or card statement. Search for recurring payments, then check Apple or Google subscriptions.",
+      items:[
+        ["List each recurring charge","Go through the last two statements. Write down every charge that repeats, including charges under $1."],
+        ["Set a reminder for each free trial","Find the date each trial turns into a paid plan. Set a reminder for two days before that date."],
+        ["Convert annual plans to a monthly cost","Divide each annual price by 12. Add the result to your Step 1 list."],
+        ["Compare the current price with the signup price","Check the latest charge against your welcome email or account page. Note any increase and the date it started."],
+        ["Look for services that overlap","Check for two cloud storage plans, two music services, or streaming services you rarely open. Keep the one you use."],
+        ["Check Apple and Google subscriptions","Open the subscriptions page on your phone. App charges may appear on your statement under Apple or Google instead of the app name."]
+      ]},
+    { title:"Phone & internet bills", sub:"Open the full bill, not just the payment summary. The extra charges are usually listed near the end.",
+      items:[
+        ["Equipment rental","Find the monthly charge for the modem, router, or TV boxes. Multiply it by 12 and compare that with the purchase price."],
+        ["Device protection and insurance","Write down the monthly cost and what the plan covers. Check whether your credit card or home insurance already covers the same loss."],
+        ["Administrative and regulatory fees","List each fee by name. If the bill does not explain it, ask the company what service it pays for and whether you can remove it."],
+        ["Promotional price end date","Find the date the discount ends and the price after that date. Put both in your calendar."],
+        ["Unused phone lines","Check tablet, watch, and extra phone lines. Cancel any line no one uses."],
+        ["Autopay and paperless discounts","Confirm both discounts appear on the bill if you qualified for them. Check the amount, not just the label."]
+      ]},
+    { title:"Travel", sub:"Compare the final total, including taxes and fees. The first price is often only the room or seat.",
+      items:[
+        ["Resort or destination fees","Multiply the nightly fee by the number of nights. Ask the hotel what the fee covers before you book."],
+        ["Bags and seat selection","Add checked bags and seat fees for both directions before comparing flights."],
+        ["Hotel parking","Check the nightly parking rate and whether taxes are added. Include it in the cost of the stay."],
+        ["Vacation rental cleaning and service fees","Compare the total for the full stay. Do not compare one property's nightly rate with another property's total."],
+        ["Taxes and booking fees","Review the final checkout screen before paying. Save a copy of the total and the cancellation terms."],
+        ["Rental car fees and toll plans","Check airport fees, facility charges, fuel terms, and the daily price of the toll plan before you sign."]
+      ]},
+    { title:"Food & delivery", sub:"Open a recent order and compare the food subtotal with the final total.",
+      items:[
+        ["Service fee and tip","Check them as separate lines. On many apps, the service fee does not go to the driver."],
+        ["Small-order fee","Find the minimum order amount. If your order is below it, the app may add another fee."],
+        ["Membership delivery charges","Add the service fees from your last month of orders. Compare that total plus the membership price with what delivery would have cost without it."],
+        ["App menu prices","Compare one item in the app with the restaurant's own menu. Some restaurants charge more in delivery apps."],
+        ["Restaurant surcharges","Look for a percentage added for kitchen staff, health benefits, or another stated reason. Check that the percentage on the bill matches the menu."],
+        ["Pickup fees","If the app charges you to pick up the order, check the restaurant's website or call in the order."]
+      ]},
+    { title:"Tickets & events", sub:"Use the final checkout total. Fees are often added after you choose seats.",
+      items:[
+        ["Ticket fees","Add service, facility, and order-processing fees. Note which fees are charged per ticket and which are charged once per order."],
+        ["Primary seller or resale","Check the website name and whether the price is listed as face value or resale. Resale tickets can cost more than the original price."],
+        ["Parking and ticket transfer fees","Add parking, transfer, and delivery charges to the cost of the event."],
+        ["Prices on other dates","Check another date or showtime before buying. Prices can change by date, seat, and demand."],
+        ["Optional add-ons","Remove ticket insurance, refund protection, or donations you did not choose. Some boxes are selected before checkout."]
+      ]},
+    { title:"Home & utilities", sub:"Compare the advertised rent or utility rate with the amount you actually pay each month.",
+      items:[
+        ["Rent add-ons","List charges for trash pickup, pest control, package lockers, parking, and amenities. Add them to the rent."],
+        ["Utility supply and delivery","Find both charges on the bill. One pays for the electricity or gas you used. The other pays to deliver it."],
+        ["Payment and late fees","Check fees for paying by card, receiving a paper bill, or paying late. Ask which payment method has no fee."],
+        ["Budget billing balance","If you pay a flat utility amount, find your current account balance and the month the company settles the difference."],
+        ["Home and appliance protection plans","Write down the yearly cost, covered items, service-call fee, and claim limit. Compare that with paying for repairs yourself."],
+        ["Insurance renewal prices","Compare the renewal price with last year's price. Get one competing quote before the renewal date."]
+      ]}
+  ];
+
+  var groupsEl = $("groups");
+  var totalItems = 0;
+  GROUPS.forEach(function(g, gi){
+    totalItems += g.items.length;
+    var sec = document.createElement("section");
+    sec.className = "group";
+    var itemsHtml = g.items.map(function(it, ii){
+      var id = "item-" + gi + "-" + ii;
+      return '<li><label for="' + id + '">' +
+        '<input type="checkbox" id="' + id + '" data-group="' + gi + '" />' +
+        '<span class="item-text"><b>' + it[0] + '</b><span>' + it[1] + '</span></span>' +
+        '</label></li>';
+    }).join("");
+    sec.innerHTML =
+      '<div class="group-head"><h3><span class="gnum">' + String(gi+1).padStart(2,"0") + '</span>' + g.title + '</h3>' +
+      '<span class="group-count" id="gc-' + gi + '">0 / ' + g.items.length + '</span></div>' +
+      '<p class="group-sub">' + g.sub + '</p>' +
+      '<ul class="items">' + itemsHtml + '</ul>';
+    groupsEl.appendChild(sec);
+  });
+  $("totalCount").textContent = totalItems;
+
+  var NOTES = [
+    [0,   "Check a box after you look at the charge."],
+    [1,   "One item checked. Keep going."],
+    [25,  "One quarter done."],
+    [50,  "Half done."],
+    [75,  "Three quarters done."],
+    [100, "All items checked."]
+  ];
+
+  function updateProgress(){
+    var boxes = groupsEl.querySelectorAll('input[type="checkbox"]');
+    var done = 0;
+    boxes.forEach(function(b){
+      b.closest("li").classList.toggle("checked", b.checked);
+      if (b.checked) done++;
+    });
+    GROUPS.forEach(function(g, gi){
+      var inGroup = groupsEl.querySelectorAll('input[data-group="' + gi + '"]');
+      var d = 0; inGroup.forEach(function(b){ if (b.checked) d++; });
+      var el = $("gc-" + gi);
+      el.textContent = d + " / " + g.items.length;
+      el.classList.toggle("done", d === g.items.length);
+    });
+    var pct = totalItems ? Math.round(done / totalItems * 100) : 0;
+    $("doneCount").textContent = done;
+    $("barFill").style.width = pct + "%";
+    $("barWrap").setAttribute("aria-valuenow", pct);
+    var note = NOTES[0][1];
+    NOTES.forEach(function(n){ if (pct >= n[0]) note = n[1]; });
+    if (done === 0) note = NOTES[0][1];
+    $("progressNote").textContent = note;
+    $("bigStamp").classList.toggle("show", done === totalItems && totalItems > 0);
+    return done;
+  }
+  groupsEl.addEventListener("change", updateProgress);
+
+  /* ---------------- calculator ---------------- */
+  var rowsEl = $("rows");
+  function addRow(name){
+    var row = document.createElement("div");
+    row.className = "sub-row";
+    row.innerHTML =
+      '<input type="text" class="sub-name" placeholder="Subscription name" aria-label="Subscription name" />' +
+      '<div class="money"><input type="number" class="sub-amt" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="Monthly amount" /></div>' +
+      '<button type="button" class="remove" aria-label="Remove this charge" title="Remove">×</button>';
+    if (name) row.querySelector(".sub-name").value = name;
+    row.querySelector(".remove").addEventListener("click", function(){
+      row.remove(); updateTotals();
+    });
+    row.addEventListener("input", updateTotals);
+    rowsEl.appendChild(row);
+    return row;
+  }
+  function collectSubs(){
+    var subs = [];
+    rowsEl.querySelectorAll(".sub-row").forEach(function(r){
+      var name = r.querySelector(".sub-name").value.trim();
+      var amt = parseFloat(r.querySelector(".sub-amt").value) || 0;
+      if (name || amt > 0) subs.push({name: name || "Unnamed charge", amt: amt});
+    });
+    return subs;
+  }
+  function updateTotals(){
+    var guess = parseFloat($("guess").value) || 0;
+    var actual = collectSubs().reduce(function(s, x){ return s + x.amt; }, 0);
+    var gap = actual - guess;
+    $("tGuess").textContent = money(guess) + " / mo";
+    $("tActual").textContent = money(actual) + " / mo";
+    $("tYear").textContent = money(actual * 12) + " / yr";
+    $("tGap").textContent = (gap > 0 ? "+" : gap < 0 ? "−" : "") + "$" +
+      Math.abs(gap).toLocaleString("en-US",{maximumFractionDigits: Math.abs(gap) % 1 ? 2 : 0});
+
+    var v = $("verdict"), pen = $("verdictPen");
+    if (!guess && !actual){
+      v.firstChild.textContent = "Enter your guess. Then list the charges from your statement.";
+      pen.textContent = "";
+    } else if (actual && !guess){
+      v.firstChild.textContent = "You listed " + money(actual) + " a month, or " + money(actual*12) + " a year. Enter your original guess to see the difference.";
+      pen.textContent = "";
+    } else if (gap > 0.005){
+      v.firstChild.textContent = "You guessed " + money(guess) + ". You listed " + money(actual) + ". The difference is " +
+        money(gap) + " a month, or " + money(gap*12) + " a year. Pick one subscription you do not use and cancel it tonight.";
+      pen.textContent = "";
+    } else if (gap < -0.005){
+      v.firstChild.textContent = "You guessed " + money(guess) + ". You listed " + money(actual) + ". That is " +
+        money(Math.abs(gap)) + " a month less than your guess. Check Apple or Google subscriptions and annual plans before you stop.";
+      pen.textContent = "";
+    } else {
+      v.firstChild.textContent = "Your guess matches the list. Check the sections below for charges outside subscriptions.";
+      pen.textContent = "";
+    }
+  }
+  $("guess").addEventListener("input", updateTotals);
+  $("addRow").addEventListener("click", function(){
+    var r = addRow("");
+    r.querySelector(".sub-name").focus();
+  });
+  document.querySelectorAll("[data-add]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var r = addRow(chip.getAttribute("data-add"));
+      r.querySelector(".sub-amt").focus();
+      updateTotals();
+    });
+  });
+  addRow(""); addRow(""); addRow("");
+  updateTotals();
+  updateProgress();
+
+  /* ---------------- copy prompts ---------------- */
+  document.querySelectorAll("[data-copy-target]").forEach(function(button){
+    button.addEventListener("click", function(){
+      var target = $(button.getAttribute("data-copy-target"));
+      if (!target) return;
+      var text = target.textContent.trim();
+      var original = button.textContent;
+      function done(){
+        button.textContent = "Copied";
+        setTimeout(function(){ button.textContent = original; }, 2000);
+      }
+      function failed(){
+        button.textContent = "Select the text to copy";
+        setTimeout(function(){ button.textContent = original; }, 2600);
+      }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch(e){ failed(); }
+        ta.remove();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else fallback();
+    });
+  });
+
+  /* ---------------- save / copy ---------------- */
+  function buildSummary(){
+    var guess = parseFloat($("guess").value) || 0;
+    var subs = collectSubs();
+    var actual = subs.reduce(function(s,x){ return s + x.amt; }, 0);
+    var gap = actual - guess;
+    var lines = [];
+    lines.push("Read the Receipt: Find the fee checklist");
+    lines.push("The price you saw is not the price you pay.");
+    lines.push(new Date().toLocaleDateString("en-US",{weekday:"long", month:"long", day:"numeric", year:"numeric"}));
+    lines.push("----------------------------------------");
+    lines.push("Step 1: Subscriptions");
+    lines.push("Your guess:      " + money(guess) + " / month");
+    if (subs.length){
+      subs.forEach(function(s){
+        lines.push("  " + (s.name + " ").padEnd(28, ".") + " " + money(s.amt));
+      });
+    } else {
+      lines.push("  (nothing listed yet)");
+    }
+    lines.push("What you listed: " + money(actual) + " / month (" + money(actual*12) + " / year)");
+    lines.push("Difference:      " + (gap >= 0 ? "+" : "-") + money(Math.abs(gap)) + " / month (" + money(Math.abs(gap)*12) + " / year)");
+    lines.push("----------------------------------------");
+    lines.push("Step 2: Check the rest of the bill");
+    GROUPS.forEach(function(g, gi){
+      lines.push("");
+      lines.push((gi+1) + ". " + g.title);
+      g.items.forEach(function(it, ii){
+        var box = $("item-" + gi + "-" + ii);
+        lines.push("  [" + (box && box.checked ? "x" : " ") + "] " + it[0]);
+      });
+    });
+    lines.push("");
+    lines.push("----------------------------------------");
+    lines.push("*** End of checklist ***");
+    lines.push("One bill or fee explained each weekday:");
+    lines.push("instagram.com/readthereceiptdaily");
+    lines.push("facebook.com/readthereceiptdaily");
+    return lines.join("\n");
+  }
+  $("saveBtn").addEventListener("click", function(){
+    var blob = new Blob([buildSummary()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "find-the-fee-receipt.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    $("savedNote").textContent = "Saved as find-the-fee-receipt.txt.";
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var text = buildSummary();
+    function done(){ $("savedNote").textContent = "Copied. Paste it into your notes app."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ $("savedNote").textContent = "Copy did not work here. Use Save a copy instead."; }
+      ta.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>
